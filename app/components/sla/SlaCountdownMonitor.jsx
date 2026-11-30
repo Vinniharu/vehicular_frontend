@@ -20,6 +20,32 @@ import { statusMeta } from "@/app/staff/_components/status";
 
 const cx = (...parts) => parts.filter(Boolean).join(" ");
 
+// Service filter: groups first ("…(all)"), then single services.
+const SERVICE_OPTIONS = [
+  ["all", "All services"],
+  ["driver_licence", "Driver's licence (all)"],
+  ["driver_licence_fresh", "Driver's licence: fresh"],
+  ["driver_licence_renewal", "Driver's licence: renewal"],
+  ["driver_licence_reissue", "Driver's licence: reissue"],
+  ["international_permit", "International driving permit"],
+  ["tinted_permit", "Tinted glass permit"],
+  ["vehicle_particulars", "Vehicle papers"],
+  ["number_plate", "Number plates (all)"],
+  ["central_motor_registry", "Central motor registry"],
+  ["roadworthiness_express", "Roadworthiness Express"],
+  ["physical_condition_inspection", "Physical condition inspection"],
+  ["vehicle_verification", "Vehicle verification"],
+];
+
+// Deadline period filter (by the application's due date).
+const DUE_OPTIONS = [
+  ["all", "Any deadline"],
+  ["this_week", "Due this week"],
+  ["last_week", "Due last week"],
+  ["this_month", "Due this month"],
+  ["last_month", "Due last month"],
+];
+
 function SummaryTab({ active, onClick, label, value, hint, icon: Icon, tone }) {
   const toneCls = { neutral: "text-cx-muted", brand: "text-cx-brand", amber: "text-cx-amber", red: "text-cx-red" }[tone];
   return (
@@ -86,6 +112,7 @@ export default function SlaCountdownMonitor({ portal = "admin" }) {
   const [debouncedSearch, setDebouncedSearch] = useState("");
   const [activeTab, setActiveTab] = useState("all"); // 'all', 'breached', 'nearing_deadline', 'on_track'
   const [selectedService, setSelectedService] = useState("all");
+  const [dueFilter, setDueFilter] = useState("all");
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
 
@@ -97,6 +124,7 @@ export default function SlaCountdownMonitor({ portal = "admin" }) {
     const res = await fetcher({
       sla_status: activeTab,
       service_key: selectedService,
+      due: dueFilter,
       search: debouncedSearch,
       page,
       page_size: pageSize,
@@ -112,7 +140,7 @@ export default function SlaCountdownMonitor({ portal = "admin" }) {
   useEffect(() => {
     fetchCountdown();
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [activeTab, selectedService, page, pageSize, debouncedSearch]);
+  }, [activeTab, selectedService, dueFilter, page, pageSize, debouncedSearch]);
 
   // Debounce search. Updating the search and resetting to page 1 together
   // triggers a single fetch above with the new page, not the old one.
@@ -258,7 +286,8 @@ export default function SlaCountdownMonitor({ portal = "admin" }) {
   ];
 
   const total = data?.total || 0;
-  const totalPages = data.total_pages || 1;
+  // Worked out from the total as well, so paging never gets stuck on page 1.
+  const totalPages = Math.max(1, data.total_pages || data.pages || 0, Math.ceil(total / pageSize));
 
   return (
     <div>
@@ -301,7 +330,34 @@ export default function SlaCountdownMonitor({ portal = "admin" }) {
         ))}
       </div>
 
-      <Toolbar search={searchQuery} onSearch={setSearchQuery} placeholder="Search ID, name or phone" />
+      <Toolbar search={searchQuery} onSearch={setSearchQuery} placeholder="Search ID, name or phone">
+        <Select
+          value={selectedService}
+          onChange={(e) => {
+            setSelectedService(e.target.value);
+            setPage(1);
+          }}
+          aria-label="Service"
+          className="sm:w-60"
+        >
+          {SERVICE_OPTIONS.map(([value, label]) => (
+            <option key={value} value={value}>{label}</option>
+          ))}
+        </Select>
+        <Select
+          value={dueFilter}
+          onChange={(e) => {
+            setDueFilter(e.target.value);
+            setPage(1);
+          }}
+          aria-label="Deadline"
+          className="sm:w-48"
+        >
+          {DUE_OPTIONS.map(([value, label]) => (
+            <option key={value} value={value}>{label}</option>
+          ))}
+        </Select>
+      </Toolbar>
 
       {loading ? (
         <SkeletonList rows={4} />
@@ -357,7 +413,7 @@ export default function SlaCountdownMonitor({ portal = "admin" }) {
             <Button
               variant="secondary"
               size="sm"
-              onClick={() => setPage((p) => Math.min(data.total_pages || 1, p + 1))}
+              onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={page >= totalPages}
               className="min-h-11"
             >

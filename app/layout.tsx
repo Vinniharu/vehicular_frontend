@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, Fraunces } from "next/font/google";
 import "./globals.css";
 import GoogleProviderWrapper from "./components/GoogleProviderWrapper";
 import { ToastProvider } from "./components/shared/ToastProvider";
+import ContactButtons from "./components/shared/ContactButtons";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -111,7 +112,10 @@ fbq('track', 'PageView');
           />
         </noscript>
         <GoogleProviderWrapper>
-          <ToastProvider>{children}</ToastProvider>
+          <ToastProvider>
+            {children}
+            <ContactButtons />
+          </ToastProvider>
         </GoogleProviderWrapper>
       </body>
     </html>
