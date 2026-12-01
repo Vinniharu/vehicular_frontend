@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { Phone } from "lucide-react";
 
-const PHONE = "+2348163222647";
+const PHONE = "+2347001349999"; // 0700 134 9999
 const WHATSAPP_URL = "https://wa.me/2348163222647";
 
 // Portals have their own chat and bottom nav, so the buttons stay off them.
