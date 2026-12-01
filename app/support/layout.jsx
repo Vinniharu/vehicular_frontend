@@ -23,6 +23,7 @@ import {
 import { getToken, removeToken, getCachedUser, setCachedUser, authGetMe, authSetPassword } from "@/lib/api";
 import { useAutoLogout } from "@/lib/hooks/useAutoLogout";
 import { useSupportChatNotifications } from "./_shared/SupportChatNotifier";
+import NotificationBell from "@/app/components/portal/NotificationBell";
 
 const BRAND = "#28A745";
 
@@ -260,13 +261,16 @@ export default function SupportLayout({ children }) {
           <img src="/logo.png" alt="Vehiculars" className="h-7 w-7 object-contain" />
           <span className="text-[15px] font-bold tracking-tight text-white">Vehiculars Support</span>
         </div>
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-slate-300 hover:text-white"
-        >
-          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2">
+          <NotificationBell appBase="/support" buttonClassName="text-slate-300 hover:text-white" />
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-slate-300 hover:text-white"
+          >
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {mobileMenuOpen && (
@@ -320,7 +324,12 @@ export default function SupportLayout({ children }) {
 
       {/* Content */}
       <main className="flex min-h-screen flex-1 flex-col pt-16 lg:pl-64 lg:pt-0">
-        <div className="mx-auto w-full max-w-7xl flex-1 space-y-6 p-4 sm:p-6 lg:p-8">{children}</div>
+        <div className="mx-auto w-full max-w-7xl flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
+          <div className="hidden justify-end lg:flex">
+            <NotificationBell appBase="/support" buttonClassName="border border-slate-200 bg-white text-slate-600 hover:bg-slate-50" />
+          </div>
+          {children}
+        </div>
       </main>
 
       {/* Password change modal */}

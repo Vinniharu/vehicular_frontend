@@ -7,6 +7,7 @@ import { authGetMe, getCachedUser, getToken, removeToken } from "@/lib/api";
 import { useAutoLogout } from "@/lib/hooks/useAutoLogout";
 import PortalShell, { PortalLoading } from "@/app/components/portal/PortalShell";
 import PasswordGate from "@/app/components/portal/PasswordGate";
+import NotificationBell from "@/app/components/portal/NotificationBell";
 
 const STAFF_NAV = [
   { section: "Overview", items: [{ label: "Dashboard", href: "/staff", icon: LayoutDashboard }] },
@@ -85,6 +86,7 @@ export default function StaffLayout({ children }) {
       onLogout={handleLogout}
       collapseKey="vh_staff_sidebar_collapsed"
       fallbackName="Staff member"
+      headerActions={<NotificationBell appBase="/staff" buttonClassName="text-white hover:bg-cx-nav-hover lg:text-cx-muted lg:hover:bg-cx-paper" />}
     >
       {children}
       {user?.must_change_password ? <PasswordGate user={user} onDone={setUser} minLength={8} /> : null}
