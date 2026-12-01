@@ -22,6 +22,7 @@ import {
 import { authGetMe, getCachedUser, getToken, removeToken } from "@/lib/api";
 import { useAutoLogout } from "@/lib/hooks/useAutoLogout";
 import PortalShell, { PortalLoading } from "@/app/components/portal/PortalShell";
+import NotificationBell from "@/app/components/portal/NotificationBell";
 
 const ADMIN_NAV = [
   { section: "Overview", items: [{ label: "Dashboard", href: "/admin", icon: LayoutDashboard }] },
@@ -115,6 +116,7 @@ export default function AdminLayout({ children }) {
       onLogout={handleLogout}
       collapseKey="vh_admin_sidebar_collapsed"
       fallbackName="Administrator"
+      headerActions={<NotificationBell appBase="/staff" buttonClassName="text-white hover:bg-cx-nav-hover lg:text-cx-muted lg:hover:bg-cx-paper" />}
     >
       {children}
     </PortalShell>

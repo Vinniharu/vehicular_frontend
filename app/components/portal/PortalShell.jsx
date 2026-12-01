@@ -105,7 +105,7 @@ function Brand({ href, subtitle, collapsed }) {
  * nav: [{ section, items: [{ label, href, icon }] }]
  * homeHref: the portal's root (matched exactly; other items match by prefix)
  */
-export default function PortalShell({ nav, homeHref, subtitle, user, onLogout, collapseKey, fallbackName = "Signed in", children }) {
+export default function PortalShell({ nav, homeHref, subtitle, user, onLogout, collapseKey, fallbackName = "Signed in", headerActions = null, children }) {
   const pathname = usePathname() || homeHref;
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
@@ -202,6 +202,7 @@ export default function PortalShell({ nav, homeHref, subtitle, user, onLogout, c
               </>
             ) : null}
           </p>
+          {headerActions}
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-[13px] font-semibold text-cx-brand-deep lg:bg-cx-brand lg:text-white" title={user?.name} aria-hidden>
             {initialsOf(user?.name)}
           </span>
