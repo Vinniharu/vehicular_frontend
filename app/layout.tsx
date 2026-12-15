@@ -93,7 +93,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1130961436146231');
+fbq('init', '3281349015397832');
 fbq('track', 'PageView');
             `,
           }}
@@ -108,7 +108,7 @@ fbq('track', 'PageView');
             width="1"
             style={{ display: "none" }}
             alt=""
-            src="https://www.facebook.com/tr?id=1130961436146231&ev=PageView&noscript=1"
+            src="https://www.facebook.com/tr?id=3281349015397832&ev=PageView&noscript=1"
           />
         </noscript>
         <GoogleProviderWrapper>
