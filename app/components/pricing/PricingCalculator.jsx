@@ -73,6 +73,7 @@ function TotalBar({ total, note }) {
       </div>
       <Link
         href="/auth/signup"
+        data-track="get-started"
         className="mk-focus mk-shine group inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-cx-brand px-6 text-[14px] font-semibold text-white shadow-mk-brand transition-colors hover:bg-cx-brand-deep active:scale-[0.98]"
       >
         Get started

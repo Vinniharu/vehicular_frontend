@@ -125,7 +125,7 @@ export default function Nav({ logoUrl, scrolled, isLoggedIn, dashboardHref, dash
                   <MkButton href={loginHref} variant="ghost" size="sm">
                     Sign In
                   </MkButton>
-                  <MkButton href={signupHref} size="sm">
+                  <MkButton href={signupHref} size="sm" data-track="get-started">
                     Get Started
                     <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                   </MkButton>
@@ -198,7 +198,7 @@ export default function Nav({ logoUrl, scrolled, isLoggedIn, dashboardHref, dash
               </MkButton>
             ) : (
               <div className="flex flex-col gap-2.5">
-                <MkButton href={signupHref} size="lg" className="w-full" onClick={() => setMobileOpen(false)}>
+                <MkButton href={signupHref} size="lg" className="w-full" data-track="get-started" onClick={() => setMobileOpen(false)}>
                   Get Started
                 </MkButton>
                 <MkButton href={loginHref} variant="secondary" size="lg" className="w-full" onClick={() => setMobileOpen(false)}>

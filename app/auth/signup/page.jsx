@@ -107,6 +107,9 @@ function SignupForm() {
       return;
     }
 
+    // Meta Pixel: the account now exists, whatever happens with auto sign-in
+    window.trackCompleteRegistration?.();
+
     // Step 2: Auto-authenticate session
     setSuccessMsg("Account registered. Establishing session...");
     const loginResult = await authLogin({

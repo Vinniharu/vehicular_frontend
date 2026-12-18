@@ -34,6 +34,7 @@ export function ServiceCta({ status, className = "" }) {
     return (
       <Link
         href="/auth/signup"
+        data-track="get-started"
         className={`mk-focus mk-shine group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-cx-brand px-7 text-[15px] font-semibold text-white shadow-mk-brand transition-colors duration-300 hover:bg-cx-brand-deep active:scale-[0.98] ${className}`}
       >
         Get started

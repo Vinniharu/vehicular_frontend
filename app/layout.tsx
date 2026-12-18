@@ -93,8 +93,27 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '3281349015397832');
+fbq('init', '1490505722414896');
+
+// Track website visits
 fbq('track', 'PageView');
+
+// Track Get Started button clicks
+function trackGetStarted() {
+  fbq('trackCustom', 'GetStarted');
+}
+
+// Track successful account registration
+function trackCompleteRegistration() {
+  fbq('track', 'CompleteRegistration');
+}
+
+// Any element marked data-track="get-started" fires GetStarted on click
+document.addEventListener('click', function (e) {
+  if (e.target instanceof Element && e.target.closest('[data-track="get-started"]')) {
+    trackGetStarted();
+  }
+}, true);
             `,
           }}
         />
@@ -108,7 +127,7 @@ fbq('track', 'PageView');
             width="1"
             style={{ display: "none" }}
             alt=""
-            src="https://www.facebook.com/tr?id=3281349015397832&ev=PageView&noscript=1"
+            src="https://www.facebook.com/tr?id=1490505722414896&ev=PageView&noscript=1"
           />
         </noscript>
         <GoogleProviderWrapper>
